@@ -39,6 +39,8 @@ while True:
 		bul = False
 		break
 	elif inc_quiz == "n":
+		print(" ")
+		print("-------- SAVINGS --------")
 		bul = True
 		break
 	else:
@@ -66,13 +68,13 @@ while bul:
 						print("Enter digits only.")
 						cus = input("Okay then, what will be your savings amount? (Enter digits only)").lower()
 					else:
-						cus = int(cus)
+						cus = float(cus)
 						if cus >=  income:
 							print("""This is an unrealistic value. 
 							The amount you've entered is greater than your income.""")
 							cus = input("Okay then, what will be your savings amount? (Enter value that's less than your income)").lower()
 						else:
-							save = int(cus)
+							save = float(cus)
 							print(f"Okay! $ {save} it is.")
 							bul = False
 							break
@@ -108,8 +110,53 @@ while bul:
 
 
 rem = (income - save)
+ned = []
+need_loop = True
+
+if do_dont == "y":
+	print(" ")
+	print("-------- NEEDS --------")
+	if rem >= (income / 2):
+		print("I'd surgest you use the 50% of your income for your needs such us food.")
+	if sa == "y":
+		needs_suggest = (income * 50) / 100
+		print(f"That would sum up to ${needs_suggest}.")
+		needs_quiz = input("Do you agree with that amount (y/n Yes  or No) ? ")
+		while need_loop:
+			if needs_quiz == "y":
+				print("Great! ${needs_suggest} it is.")
+				rem -= needs_suggest
+				need_loop = False
+			elif needs_quiz ==  "n":
+				needs_cus= input("Okay! do you wanna customize it (y/n Yes or No) ?")
+				while True:
+					if needs_cus == "y":
+						needs_cusamount = input("Enter the amount you want (Enter digits only) ?")
+						while True:
+							if needs_cusamount.isdigit():
+								while True:
+									needs_cusamount = float(needs_cusamount)
+									if needs_cusamount <= rem and not needs_cusamount <= 0:
+										rem -= float(needs_cusamount)
+										ned.append(needs_cusamount)
+										break
+									else:
+										print("This is an unrealistic amount. It exceeds your remaning amouot. ")
+										needs_cusamount = input("Enter the amount you want (Enter digits only) ?")
+								need_loop = False
+								break
+							elif not needs_cusamount.isdigit():
+								print("❌ Invalid input.")
+								print("Enter digits only.")
+								needs_cusamount = input("Enter the amount you want (Enter digits only) ?")
+						break
+					elif needs_cus ==  "n":
+						print("okie dockie")
+						print(" ")
+						print("-------- SPENDINGS --------")
+						break
 print(f"You remaind with $ {rem}")
-note = input("Pleas enter what you have spent on: ")
+note = input("Please enter what you have spent on: ")
 spending = input(f"Please enter how much {note} cost: $ ")
 
 
